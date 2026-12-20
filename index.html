@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open SEO Toolkit</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  background: #090e19;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
+  max-width: 900px;
+  margin: auto;
+  padding: 30px 20px;
+}
+h1 { color: #818cf8; }
+p { color: #94a3b8; }
+section {
+  background: #151e2e;
+  border: 1px solid #293548;
+  padding: 24px;
+  border-radius: 16px;
+  margin: 20px 0;
+}
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  background: #090e19;
+  color: white;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+button {
+  background: #6366f1;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+output {
+  display: block;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+  color: #86efac;
+}
+footer {
+  text-align: center;
+  color: #94a3b8;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+<h1>Open SEO Toolkit</h1>
+<p>Free SEO tools for digital marketers and content creators.</p>
+
+<section>
+<h2>SEO Content Analyzer</h2>
+<textarea id="content" rows="6"
+placeholder="Enter your content here"></textarea>
+<input id="keyword" placeholder="Enter target keyword">
+<button onclick="analyze()">Analyze Content</button>
+<output id="result"></output>
+</section>
+
+<section>
+<h2>Meta Tag Checker</h2>
+<input id="title" placeholder="Enter SEO title">
+<textarea id="description"
+placeholder="Enter meta description"></textarea>
+<button onclick="checkMeta()">Check Meta Tags</button>
+<output id="metaResult"></output>
+</section>
+
+<section>
+<h2>URL Slug Generator</h2>
+<input id="slugInput" placeholder="Enter page title">
+<button onclick="generateSlug()">Generate Slug</button>
+<output id="slugResult"></output>
+</section>
+
+<footer>
+Open SEO Toolkit | MIT License | Namanverse14
+</footer>
+
+<script>
+const get = id => document.getElementById(id);
+
+function analyze() {
+  const text = get('content').value;
+  const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  const keyword = get('keyword').value.toLowerCase().trim();
+  const target = keyword.match(/[\p{L}\p{N}]+/gu) || [];
+  let count = 0;
+  if (target.length) {
+    for (let i = 0; i <= words.length - target.length; i++) {
+      if (words.slice(i, i + target.length).join(' ') === target.join(' ')) {
+        count++;
+      }
+    }
+  }
+  const density = words.length
+    ? (count * target.length / words.length * 100).toFixed(2)
+    : '0.00';
+  get('result').textContent =
+    `Characters: ${text.length} | Words: ${words.length} | Keyword occurrences: ${count} | Density: ${density}%`;
+}
+
+function checkMeta() {
+  const title = get('title').value.length;
+  const desc = get('description').value.length;
+  get('metaResult').textContent =
+    `Title: ${title} characters (target: 50–60) | Description: ${desc} characters (target: 120–155). These are approximate guidelines.`;
+}
+
+function generateSlug() {
+  get('slugResult').textContent = get('slugInput').value
+    .toLowerCase()
+    .trim()
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .replace(/[\s-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+</script>
+</body>
+</html>
